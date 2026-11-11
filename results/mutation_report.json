@@ -1,0 +1,323 @@
+{
+  "mutants_total": 30,
+  "first_run": {
+    "killed": 28,
+    "survived": [
+      "before_start_ge0",
+      "fmea_train_cutoff_end"
+    ],
+    "detail": [
+      {
+        "mutant": "warn_window_48h",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "merge_gap_120",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "merge_strict",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "hit_uses_event_start",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "lead_not_clipped",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "train_leaks_partial_bin",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "train_keeps_failures",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "false_by_event_start",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "clean_time_to_failure",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "alarm_ge",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "no_warm_history",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "min_samples_0",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "before_start_ge0",
+        "file": "src/metropt/evaluate.py",
+        "killed": false
+      },
+      {
+        "mutant": "quantile_99",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "smooth_mean",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "envelope_below_sign",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "pca_t2_only",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "t2_no_eigen",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "iforest_sign",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "lps_strict",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "sd_floor_1",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "chi2_lower_df",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "chi2_upper_alpha",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "weibull_ignore_censor",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "eta_hat_counts_all",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "failure3_end_typo",
+        "file": "src/metropt/failures.py",
+        "killed": true
+      },
+      {
+        "mutant": "fmea_count_double",
+        "file": "src/metropt/fmea.py",
+        "killed": true
+      },
+      {
+        "mutant": "fmea_train_cutoff_end",
+        "file": "src/metropt/fmea.py",
+        "killed": false
+      },
+      {
+        "mutant": "readme_wrong_key",
+        "file": "scripts/make_readme.py",
+        "killed": true
+      },
+      {
+        "mutant": "readme_static_number",
+        "file": "scripts/make_readme.py",
+        "killed": true
+      }
+    ]
+  },
+  "final_run": {
+    "killed": 29,
+    "survived": [
+      "fmea_train_cutoff_end"
+    ],
+    "detail": [
+      {
+        "mutant": "warn_window_48h",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "merge_gap_120",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "merge_strict",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "hit_uses_event_start",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "lead_not_clipped",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "train_leaks_partial_bin",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "train_keeps_failures",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "false_by_event_start",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "clean_time_to_failure",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "alarm_ge",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "no_warm_history",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "min_samples_0",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "before_start_ge0",
+        "file": "src/metropt/evaluate.py",
+        "killed": true
+      },
+      {
+        "mutant": "quantile_99",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "smooth_mean",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "envelope_below_sign",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "pca_t2_only",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "t2_no_eigen",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "iforest_sign",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "lps_strict",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "sd_floor_1",
+        "file": "src/metropt/detectors.py",
+        "killed": true
+      },
+      {
+        "mutant": "chi2_lower_df",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "chi2_upper_alpha",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "weibull_ignore_censor",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "eta_hat_counts_all",
+        "file": "src/metropt/reliability.py",
+        "killed": true
+      },
+      {
+        "mutant": "failure3_end_typo",
+        "file": "src/metropt/failures.py",
+        "killed": true
+      },
+      {
+        "mutant": "fmea_count_double",
+        "file": "src/metropt/fmea.py",
+        "killed": true
+      },
+      {
+        "mutant": "fmea_train_cutoff_end",
+        "file": "src/metropt/fmea.py",
+        "killed": false
+      },
+      {
+        "mutant": "readme_wrong_key",
+        "file": "scripts/make_readme.py",
+        "killed": true
+      },
+      {
+        "mutant": "readme_static_number",
+        "file": "scripts/make_readme.py",
+        "killed": true
+      }
+    ]
+  },
+  "equivalent_survivors": {
+    "fmea_train_cutoff_end": "train_mask already drops the current failure window and the 72 h before it, so a cutoff at start-72h or at the failure end selects the same bins."
+  }
+}

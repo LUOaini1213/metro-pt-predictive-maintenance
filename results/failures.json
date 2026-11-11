@@ -1,0 +1,37 @@
+{
+  "source": "Data Description_Metro.pdf in the UCI MetroPT-3 zip, page 3, 'Failure Information' table",
+  "failures": [
+    {
+      "id": 1,
+      "start": "2020-04-18 00:00:00",
+      "end": "2020-04-18 23:59:00",
+      "mode": "Air leak",
+      "severity": "High stress",
+      "report": ""
+    },
+    {
+      "id": 2,
+      "start": "2020-05-29 23:30:00",
+      "end": "2020-05-30 06:00:00",
+      "mode": "Air leak",
+      "severity": "High stress",
+      "report": "Maintenance on 30Apr at 12:00"
+    },
+    {
+      "id": 3,
+      "start": "2020-06-05 10:00:00",
+      "end": "2020-06-07 14:30:00",
+      "mode": "Air leak",
+      "severity": "High stress",
+      "report": "Maintenance on 8Jun at 16:00"
+    },
+    {
+      "id": 4,
+      "start": "2020-07-15 14:30:00",
+      "end": "2020-07-15 19:00:00",
+      "mode": "Air leak",
+      "severity": "High stress",
+      "report": "Maintenance on 16Jul at 00:00"
+    }
+  ]
+}

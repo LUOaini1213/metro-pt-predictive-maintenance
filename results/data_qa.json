@@ -1,0 +1,163 @@
+{
+  "rows": 1516948,
+  "first_timestamp": "2020-02-01 00:00:00",
+  "last_timestamp": "2020-09-01 03:59:50",
+  "span_days": 213.17,
+  "modal_step_seconds": 10.0,
+  "duplicate_timestamps": 0,
+  "non_monotonic_steps": 0,
+  "steps_gt_60s": 331,
+  "steps_gt_1h": 160,
+  "missing_hours_in_gaps_gt_60s": 909.52,
+  "coverage_share_of_span": 0.8236,
+  "largest_gaps": [
+    {
+      "gap_end": "2020-04-27 01:12:49",
+      "gap_hours": 48.03
+    },
+    {
+      "gap_end": "2020-06-28 23:07:43",
+      "gap_hours": 36.24
+    },
+    {
+      "gap_end": "2020-03-01 04:00:09",
+      "gap_hours": 28.05
+    },
+    {
+      "gap_end": "2020-08-05 08:23:01",
+      "gap_hours": 24.68
+    },
+    {
+      "gap_end": "2020-05-25 01:14:14",
+      "gap_hours": 24.58
+    },
+    {
+      "gap_end": "2020-07-08 15:20:51",
+      "gap_hours": 23.93
+    },
+    {
+      "gap_end": "2020-08-23 18:51:01",
+      "gap_hours": 23.65
+    },
+    {
+      "gap_end": "2020-05-10 22:48:58",
+      "gap_hours": 22.29
+    },
+    {
+      "gap_end": "2020-06-08 11:48:04",
+      "gap_hours": 21.47
+    },
+    {
+      "gap_end": "2020-04-02 09:59:17",
+      "gap_hours": 20.73
+    }
+  ],
+  "nan_cells": 0,
+  "analog_ranges": {
+    "TP2": {
+      "min": -0.032,
+      "p01": -0.024,
+      "median": -0.012,
+      "p99": 10.352,
+      "max": 10.676
+    },
+    "TP3": {
+      "min": 0.73,
+      "p01": 7.876,
+      "median": 8.96,
+      "p99": 10.14,
+      "max": 10.302
+    },
+    "H1": {
+      "min": -0.036,
+      "p01": -0.024,
+      "median": 8.784,
+      "p99": 10.114,
+      "max": 10.288
+    },
+    "DV_pressure": {
+      "min": -0.032,
+      "p01": -0.026,
+      "median": -0.02,
+      "p99": 2.112,
+      "max": 9.844
+    },
+    "Reservoirs": {
+      "min": 0.712,
+      "p01": 7.876,
+      "median": 8.96,
+      "p99": 10.138,
+      "max": 10.3
+    },
+    "Oil_temperature": {
+      "min": 15.4,
+      "p01": 48.825,
+      "median": 62.7,
+      "p99": 76.175,
+      "max": 89.05
+    },
+    "Motor_current": {
+      "min": 0.02,
+      "p01": 0.035,
+      "median": 0.045,
+      "p99": 6.188,
+      "max": 9.295
+    }
+  },
+  "digital_signals": {
+    "COMP": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.837
+    },
+    "DV_eletric": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.1606
+    },
+    "Towers": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.9198
+    },
+    "MPG": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.8327
+    },
+    "LPS": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.0034
+    },
+    "Pressure_switch": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.9914
+    },
+    "Oil_level": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.9042
+    },
+    "Caudal_impulses": {
+      "share_not_0_or_1": 0.0,
+      "share_active": 0.9371
+    }
+  },
+  "failure_window_samples": [
+    {
+      "id": 1,
+      "samples": 8657,
+      "expected_samples_at_mode_step": 8635
+    },
+    {
+      "id": 2,
+      "samples": 2360,
+      "expected_samples_at_mode_step": 2341
+    },
+    {
+      "id": 3,
+      "samples": 17315,
+      "expected_samples_at_mode_step": 18901
+    },
+    {
+      "id": 4,
+      "samples": 1622,
+      "expected_samples_at_mode_step": 1621
+    }
+  ]
+}

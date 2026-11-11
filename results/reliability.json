@@ -1,0 +1,25 @@
+{
+  "n_failures": 4,
+  "observation_days": 213.17,
+  "time_between_failure_starts_days": [
+    41.98,
+    6.44,
+    40.19
+  ],
+  "right_censored_after_last_failure_days": 47.56,
+  "mtbf_constant_rate": {
+    "mtbf_days": 53.29,
+    "lower_days": 20.81,
+    "upper_days": 195.59
+  },
+  "weibull_renewal": {
+    "beta": 1.556,
+    "beta_lower": 0.435,
+    "beta_upper": 3.852,
+    "eta_days": 43.78,
+    "eta_lower_days": 17.06,
+    "eta_upper_days": 196.25,
+    "mean_days": 39.36
+  },
+  "caveat": "4 failures on one unit; intervals are wide and the model choice dominates."
+}

@@ -1,0 +1,289 @@
+{
+  "settings": {
+    "bin_minutes": 10,
+    "warning_window_h": 72,
+    "merge_gap_min": 60,
+    "first_test_days_before_failure_1": 30,
+    "min_samples_per_bin": 30,
+    "n_features": 26,
+    "threshold_quantile": 0.999
+  },
+  "summary": {
+    "envelope_baseline": {
+      "failures_detected": 3,
+      "failures_total": 4,
+      "detected_before_start": 1,
+      "median_lead_time_h": -0.33,
+      "false_events": 17,
+      "clean_weeks": 17.43,
+      "false_alarms_per_week": 0.98,
+      "chance_events_per_warning_window": 0.42
+    },
+    "pca_t2_spe": {
+      "failures_detected": 4,
+      "failures_total": 4,
+      "detected_before_start": 3,
+      "median_lead_time_h": 24.84,
+      "false_events": 103,
+      "clean_weeks": 17.43,
+      "false_alarms_per_week": 5.91,
+      "chance_events_per_warning_window": 2.53
+    },
+    "isolation_forest": {
+      "failures_detected": 1,
+      "failures_total": 4,
+      "detected_before_start": 0,
+      "median_lead_time_h": -33.83,
+      "false_events": 29,
+      "clean_weeks": 17.43,
+      "false_alarms_per_week": 1.66,
+      "chance_events_per_warning_window": 0.71
+    },
+    "domain_rule": {
+      "failures_detected": 3,
+      "failures_total": 4,
+      "detected_before_start": 2,
+      "median_lead_time_h": 36.0,
+      "false_events": 15,
+      "clean_weeks": 17.43,
+      "false_alarms_per_week": 0.86,
+      "chance_events_per_warning_window": 0.37
+    }
+  },
+  "per_segment": {
+    "envelope_baseline": [
+      {
+        "failure_id": 1,
+        "detected": true,
+        "lead_time_h": 7.33,
+        "false_events": 7,
+        "clean_weeks": 3.174,
+        "train_bins": 5727,
+        "train_last_bin_end": "2020-03-19 00:00:00",
+        "test_start": "2020-03-19 00:00:00"
+      },
+      {
+        "failure_id": 2,
+        "detected": true,
+        "lead_time_h": -0.33,
+        "false_events": 6,
+        "clean_weeks": 4.076,
+        "train_bins": 8926,
+        "train_last_bin_end": "2020-04-14 19:50:00",
+        "test_start": "2020-04-18 23:59:00"
+      },
+      {
+        "failure_id": 3,
+        "detected": false,
+        "lead_time_h": null,
+        "false_events": 0,
+        "clean_weeks": 0.425,
+        "train_bins": 13035,
+        "train_last_bin_end": "2020-05-26 23:30:00",
+        "test_start": "2020-05-30 06:00:00"
+      },
+      {
+        "failure_id": 4,
+        "detected": true,
+        "lead_time_h": -0.5,
+        "false_events": 1,
+        "clean_weeks": 4.093,
+        "train_bins": 13462,
+        "train_last_bin_end": "2020-06-02 10:00:00",
+        "test_start": "2020-06-07 14:30:00"
+      },
+      {
+        "failure_id": null,
+        "detected": null,
+        "lead_time_h": null,
+        "false_events": 3,
+        "clean_weeks": 5.66,
+        "train_bins": 17588,
+        "train_last_bin_end": "2020-07-12 14:30:00",
+        "test_start": "2020-07-15 19:00:00"
+      }
+    ],
+    "pca_t2_spe": [
+      {
+        "failure_id": 1,
+        "detected": true,
+        "lead_time_h": 14.0,
+        "false_events": 4,
+        "clean_weeks": 3.174,
+        "train_bins": 5727,
+        "train_last_bin_end": "2020-03-19 00:00:00",
+        "test_start": "2020-03-19 00:00:00"
+      },
+      {
+        "failure_id": 2,
+        "detected": true,
+        "lead_time_h": 72.0,
+        "false_events": 6,
+        "clean_weeks": 4.076,
+        "train_bins": 8926,
+        "train_last_bin_end": "2020-04-14 19:50:00",
+        "test_start": "2020-04-18 23:59:00"
+      },
+      {
+        "failure_id": 3,
+        "detected": true,
+        "lead_time_h": -33.83,
+        "false_events": 0,
+        "clean_weeks": 0.425,
+        "train_bins": 13035,
+        "train_last_bin_end": "2020-05-26 23:30:00",
+        "test_start": "2020-05-30 06:00:00"
+      },
+      {
+        "failure_id": 4,
+        "detected": true,
+        "lead_time_h": 35.67,
+        "false_events": 2,
+        "clean_weeks": 4.093,
+        "train_bins": 13462,
+        "train_last_bin_end": "2020-06-02 10:00:00",
+        "test_start": "2020-06-07 14:30:00"
+      },
+      {
+        "failure_id": null,
+        "detected": null,
+        "lead_time_h": null,
+        "false_events": 91,
+        "clean_weeks": 5.66,
+        "train_bins": 17588,
+        "train_last_bin_end": "2020-07-12 14:30:00",
+        "test_start": "2020-07-15 19:00:00"
+      }
+    ],
+    "isolation_forest": [
+      {
+        "failure_id": 1,
+        "detected": false,
+        "lead_time_h": null,
+        "false_events": 4,
+        "clean_weeks": 3.174,
+        "train_bins": 5727,
+        "train_last_bin_end": "2020-03-19 00:00:00",
+        "test_start": "2020-03-19 00:00:00"
+      },
+      {
+        "failure_id": 2,
+        "detected": false,
+        "lead_time_h": null,
+        "false_events": 11,
+        "clean_weeks": 4.076,
+        "train_bins": 8926,
+        "train_last_bin_end": "2020-04-14 19:50:00",
+        "test_start": "2020-04-18 23:59:00"
+      },
+      {
+        "failure_id": 3,
+        "detected": true,
+        "lead_time_h": -33.83,
+        "false_events": 0,
+        "clean_weeks": 0.425,
+        "train_bins": 13035,
+        "train_last_bin_end": "2020-05-26 23:30:00",
+        "test_start": "2020-05-30 06:00:00"
+      },
+      {
+        "failure_id": 4,
+        "detected": false,
+        "lead_time_h": null,
+        "false_events": 5,
+        "clean_weeks": 4.093,
+        "train_bins": 13462,
+        "train_last_bin_end": "2020-06-02 10:00:00",
+        "test_start": "2020-06-07 14:30:00"
+      },
+      {
+        "failure_id": null,
+        "detected": null,
+        "lead_time_h": null,
+        "false_events": 9,
+        "clean_weeks": 5.66,
+        "train_bins": 17588,
+        "train_last_bin_end": "2020-07-12 14:30:00",
+        "test_start": "2020-07-15 19:00:00"
+      }
+    ],
+    "domain_rule": [
+      {
+        "failure_id": 1,
+        "detected": true,
+        "lead_time_h": -15.17,
+        "false_events": 2,
+        "clean_weeks": 3.174,
+        "train_bins": 5727,
+        "train_last_bin_end": "2020-03-19 00:00:00",
+        "test_start": "2020-03-19 00:00:00"
+      },
+      {
+        "failure_id": 2,
+        "detected": false,
+        "lead_time_h": null,
+        "false_events": 2,
+        "clean_weeks": 4.076,
+        "train_bins": 8926,
+        "train_last_bin_end": "2020-04-14 19:50:00",
+        "test_start": "2020-04-18 23:59:00"
+      },
+      {
+        "failure_id": 3,
+        "detected": true,
+        "lead_time_h": 62.33,
+        "false_events": 0,
+        "clean_weeks": 0.425,
+        "train_bins": 13035,
+        "train_last_bin_end": "2020-05-26 23:30:00",
+        "test_start": "2020-05-30 06:00:00"
+      },
+      {
+        "failure_id": 4,
+        "detected": true,
+        "lead_time_h": 36.0,
+        "false_events": 4,
+        "clean_weeks": 4.093,
+        "train_bins": 13462,
+        "train_last_bin_end": "2020-06-02 10:00:00",
+        "test_start": "2020-06-07 14:30:00"
+      },
+      {
+        "failure_id": null,
+        "detected": null,
+        "lead_time_h": null,
+        "false_events": 7,
+        "clean_weeks": 5.66,
+        "train_bins": 17588,
+        "train_last_bin_end": "2020-07-12 14:30:00",
+        "test_start": "2020-07-15 19:00:00"
+      }
+    ]
+  },
+  "rule_components": [
+    {
+      "failure_id": 1,
+      "air_duty": false,
+      "pressure_lps": false,
+      "oil_temp": true
+    },
+    {
+      "failure_id": 2,
+      "air_duty": false,
+      "pressure_lps": false,
+      "oil_temp": false
+    },
+    {
+      "failure_id": 3,
+      "air_duty": false,
+      "pressure_lps": true,
+      "oil_temp": false
+    },
+    {
+      "failure_id": 4,
+      "air_duty": false,
+      "pressure_lps": true,
+      "oil_temp": true
+    }
+  ]
+}

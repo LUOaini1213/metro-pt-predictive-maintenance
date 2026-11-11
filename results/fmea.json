@@ -1,0 +1,102 @@
+{
+  "disclaimer": "Learning exercise on a public dataset; not an operator FMEA.",
+  "rows": [
+    {
+      "failure_mode": "Air leak (APU)",
+      "documented_events": 4,
+      "severity_as_reported": "High stress",
+      "signals_in_top3_shift": {
+        "DV_pressure_mean": 3,
+        "COMP_frac": 3,
+        "Towers_frac": 2,
+        "H1_mean": 2,
+        "LPS_frac": 1,
+        "Oil_temperature_mean": 1
+      },
+      "rule_parts_fired": {
+        "air_duty": 0,
+        "pressure_lps": 2,
+        "oil_temp": 2
+      },
+      "detectors_caught": {
+        "envelope_baseline": "3/4",
+        "pca_t2_spe": "4/4",
+        "isolation_forest": "1/4",
+        "domain_rule": "3/4"
+      }
+    }
+  ],
+  "not_documented": [
+    "Oil leak / low oil level: no such event in the MetroPT-3 failure table, so not evaluated."
+  ],
+  "per_failure_shifts": [
+    {
+      "failure_id": 1,
+      "top_shifts": [
+        {
+          "feature": "DV_pressure_mean",
+          "z": 9.7
+        },
+        {
+          "feature": "COMP_frac",
+          "z": -4.2
+        },
+        {
+          "feature": "Towers_frac",
+          "z": -4.2
+        }
+      ]
+    },
+    {
+      "failure_id": 2,
+      "top_shifts": [
+        {
+          "feature": "DV_pressure_mean",
+          "z": 5.9
+        },
+        {
+          "feature": "COMP_frac",
+          "z": -3.8
+        },
+        {
+          "feature": "H1_mean",
+          "z": -3.8
+        }
+      ]
+    },
+    {
+      "failure_id": 3,
+      "top_shifts": [
+        {
+          "feature": "DV_pressure_mean",
+          "z": 6.4
+        },
+        {
+          "feature": "COMP_frac",
+          "z": -4.0
+        },
+        {
+          "feature": "H1_mean",
+          "z": -4.0
+        }
+      ]
+    },
+    {
+      "failure_id": 4,
+      "top_shifts": [
+        {
+          "feature": "LPS_frac",
+          "z": 8.0
+        },
+        {
+          "feature": "Towers_frac",
+          "z": -3.9
+        },
+        {
+          "feature": "Oil_temperature_mean",
+          "z": 3.8
+        }
+      ]
+    }
+  ]
+}
