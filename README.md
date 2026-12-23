@@ -12,9 +12,10 @@ dataset (UCI Machine Learning Repository, CC BY 4.0). This README is generated b
 * PCA raises an alarm before or during 4 of 4 failures at 5.91 false alarms a week; a
   hand-written rule manages 3 of 4 at 0.86; a naive min..max envelope 3 of 4 at 0.98.
 * **Early warning is not shown to beat chance.** Alarms before the start: PCA 3, rule
-  2, envelope 1 of 4. Random false alarms at the same rate would do as well with
-  probability 0.97, 0.36 and 0.81 (0.13, 0.27 and 0.87 without the
-  data after failure 4). Over every setting in the sensitivity table the lowest such probability is 0.07.
+  2, envelope 1 of 4. Windows placed at random in failure-free time would hold alarms as
+  often with probability 0.22, 0.21 and 0.7 (0.07, 0.16 and 0.76 without the data after failure 4).
+* Counting alarms during the failure too, the same check gives 0.06, 0.06 and 0.1 (0.01, 0.04 and
+  0.14): a hint that PCA and the rule react to the leaks once they start; 4 events do not settle it.
 * **The false-alarm ranking is not stable.** With the threshold quantile moved from 0.999 to 0.9995, PCA
   drops from 5.91 to 0.8 a week, below the rule (0.86).
 * MTBF 53.29 days, 95% interval 20.81 to 195.59: one compressor, too few failures to say more.
@@ -87,17 +88,30 @@ alarm, counted per week of clean test time. An alarm that began before the windo
 or that cleared again long before the failure, still counts as a detection, so a lead time is
 not a prediction of when the failure starts.
 
-"Chance alarms per window" is the false-alarm rate times the window length. "Chance of as many"
-is the probability that at least as many failures would be "caught before start" if false alarms
-came at random (Poisson) at that rate; in brackets, with the rate before failure 4 only.
+"Chance alarms per window" is the false-alarm rate times the window length.
 An event can last minutes or a day, so the share of clean time spent in alarm is listed too.
 
-| Detector | Failures caught | Caught before start | Median lead time (h) | False alarm events | Clean weeks | False alarms / week | Share of clean time in alarm | Chance alarms per window | Chance of as many |
-|---|---|---|---|---|---|---|---|---|---|
-| `envelope_baseline` | 3/4 | 1 | -0.33 | 17 | 17.43 | 0.98 | 0.022 | 0.42 | 0.81 (0.87) |
-| `pca_t2_spe` | 4/4 | 3 | 24.84 | 103 | 17.43 | 5.91 | 0.0834 | 2.53 | 0.97 (0.13) |
-| `isolation_forest` | 1/4 | 0 | -33.83 | 29 | 17.43 | 1.66 | 0.0018 | 0.71 | 1.0 (1.0) |
-| `domain_rule` | 3/4 | 2 | 36.0 | 15 | 17.43 | 0.86 | 0.0044 | 0.37 | 0.36 (0.27) |
+| Detector | Failures caught | Caught before start | Median lead time (h) | False alarm events | Clean weeks | False alarms / week | Share of clean time in alarm | Chance alarms per window |
+|---|---|---|---|---|---|---|---|---|
+| `envelope_baseline` | 3/4 | 1 | -0.33 | 17 | 17.43 | 0.98 | 0.022 | 0.42 |
+| `pca_t2_spe` | 4/4 | 3 | 24.84 | 103 | 17.43 | 5.91 | 0.0834 | 2.53 |
+| `isolation_forest` | 1/4 | 0 | -33.83 | 29 | 17.43 | 1.66 | 0.0018 | 0.71 |
+| `domain_rule` | 3/4 | 2 | 36.0 | 15 | 17.43 | 0.86 | 0.0044 | 0.37 |
+
+**Could chance do as well?** Probability that at least as many failures would count as caught if the
+detector knew nothing about them; in brackets, from the data before failure 4 only.
+
+| Detector | Before start, random windows | Before start, Poisson alarms | Before or during, random windows |
+|---|---|---|---|
+| `envelope_baseline` | 0.7 (0.76) | 0.81 (0.87) | 0.1 (0.14) |
+| `pca_t2_spe` | 0.22 (0.07) | 0.97 (0.13) | 0.06 (0.01) |
+| `isolation_forest` | 1.0 (1.0) | 1.0 (1.0) | 0.96 (0.94) |
+| `domain_rule` | 0.21 (0.16) | 0.36 (0.27) | 0.06 (0.04) |
+
+"Random windows" places a window of the same length at every hour of the failure-free test time and counts
+those that hold an alarm, so it keeps the real clustering of the alarms. "Poisson alarms" scatters the events
+over the test time at the false-alarm rate; that overstates chance for PCA, whose false alarms bunch up after failure 4.
+Both treat the 4 windows as independent, and nothing is corrected for comparing several detectors.
 
 Per failure (lead time in hours; "missed" = no alarm in the window):
 
@@ -119,7 +133,7 @@ failures but raises 5.91 false alarms per week (91 of its 103 false events
 come after failure 4). The
 domain rule has the fewest false alarms (0.86 per week) and catches 3 of
 4, but that is 15 events against 17 for the naive envelope. None of the early-warning counts
-is unlikely under chance, and 4 failures are too few to show a real effect. The isolation forest catches 1 of 4. The rule's load-duty part never fired
+is below 0.07 under either chance model, and 4 failures are too few to show a real effect. The isolation forest catches 1 of 4. The rule's load-duty part never fired
 (0 of 4 failures): the training data already contain an hour or more of
 continuous load, so its threshold sits at the ceiling of one.
 
@@ -142,6 +156,8 @@ caught / caught before start / false alarms per week.
 * PCA's false-alarm rate moves between 0.8 and 5.91 over these thresholds, and not in one
   direction, because a lower threshold also merges separate alarms into longer ones.
 * With a 24 h warning window PCA and the rule are each early for 1 and 1 of 4 failures.
+* The lowest early-warning chance probability over all these detectors and settings is 0.04 (`pca_t2_spe`, quantile 0.9995);
+  one low value among this many tries is not evidence.
 * The isolation forest depends on its seed: over 10 seeds it catches 0 to 2 failures at 1.32 to
   1.66 false alarms per week. The main table uses seed 0.
 

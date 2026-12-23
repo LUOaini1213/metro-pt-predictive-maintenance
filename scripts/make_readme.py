@@ -27,9 +27,10 @@ dataset (UCI Machine Learning Repository, CC BY 4.0). This README is generated b
 * PCA raises an alarm before or during {pca_caught} of {n_fail} failures at {pca_fa} false alarms a week; a
   hand-written rule manages {rule_caught} of {n_fail} at {rule_fa}; a naive min..max envelope {env_caught} of {n_fail} at {env_fa}.
 * **Early warning is not shown to beat chance.** Alarms before the start: PCA {pca_before}, rule
-  {rule_before}, envelope {env_before} of {n_fail}. Random false alarms at the same rate would do as well with
-  probability {pca_ch}, {rule_ch} and {env_ch} ({pca_ch_x}, {rule_ch_x} and {env_ch_x} without the
-  data after failure 4). Over every setting in the sensitivity table the lowest such probability is {ch_min}.
+  {rule_before}, envelope {env_before} of {n_fail}. Windows placed at random in failure-free time would hold alarms as
+  often with probability {pca_pl}, {rule_pl} and {env_pl} ({pca_pl_x}, {rule_pl_x} and {env_pl_x} without the data after failure 4).
+* Counting alarms during the failure too, the same check gives {pca_pc}, {rule_pc} and {env_pc} ({pca_pc_x}, {rule_pc_x} and
+  {env_pc_x}): a hint that PCA and the rule react to the leaks once they start; {n_fail} events do not settle it.
 * **The false-alarm ranking is not stable.** With the threshold quantile moved from {q} to {q_hi}, PCA
   drops from {pca_fa} to {pca_fa_hi} a week, below the rule ({rule_fa_hi}).
 * MTBF {mtbf} days, 95% interval {mtbf_lo} to {mtbf_hi}: one compressor, too few failures to say more.
@@ -91,14 +92,24 @@ alarm, counted per week of clean test time. An alarm that began before the windo
 or that cleared again long before the failure, still counts as a detection, so a lead time is
 not a prediction of when the failure starts.
 
-"Chance alarms per window" is the false-alarm rate times the window length. "Chance of as many"
-is the probability that at least as many failures would be "caught before start" if false alarms
-came at random (Poisson) at that rate; in brackets, with the rate before failure 4 only.
+"Chance alarms per window" is the false-alarm rate times the window length.
 An event can last minutes or a day, so the share of clean time spent in alarm is listed too.
 
-| Detector | Failures caught | Caught before start | Median lead time (h) | False alarm events | Clean weeks | False alarms / week | Share of clean time in alarm | Chance alarms per window | Chance of as many |
-|---|---|---|---|---|---|---|---|---|---|
+| Detector | Failures caught | Caught before start | Median lead time (h) | False alarm events | Clean weeks | False alarms / week | Share of clean time in alarm | Chance alarms per window |
+|---|---|---|---|---|---|---|---|---|
 {det_rows}
+
+**Could chance do as well?** Probability that at least as many failures would count as caught if the
+detector knew nothing about them; in brackets, from the data before failure 4 only.
+
+| Detector | Before start, random windows | Before start, Poisson alarms | Before or during, random windows |
+|---|---|---|---|
+{chance_rows}
+
+"Random windows" places a window of the same length at every hour of the failure-free test time and counts
+those that hold an alarm, so it keeps the real clustering of the alarms. "Poisson alarms" scatters the events
+over the test time at the false-alarm rate; that overstates chance for PCA, whose false alarms bunch up after failure 4.
+Both treat the {n_fail} windows as independent, and nothing is corrected for comparing several detectors.
 
 Per failure (lead time in hours; "missed" = no alarm in the window):
 
@@ -117,7 +128,7 @@ failures but raises {pca_fa} false alarms per week ({pca_fe_after} of its {pca_f
 come after failure 4). The
 domain rule has the fewest false alarms ({rule_fa} per week) and catches {rule_caught} of
 {n_fail}, but that is {rule_fe} events against {env_fe} for the naive envelope. None of the early-warning counts
-is unlikely under chance, and {n_fail} failures are too few to show a real effect. The isolation forest catches {if_caught} of {n_fail}. The rule's load-duty part never fired
+is below {ch_min_main} under either chance model, and {n_fail} failures are too few to show a real effect. The isolation forest catches {if_caught} of {n_fail}. The rule's load-duty part never fired
 ({rule_air} of {n_fail} failures): the training data already contain an hour or more of
 continuous load, so its threshold sits at the ceiling of one.
 
@@ -133,6 +144,8 @@ caught / caught before start / false alarms per week.
 * PCA's false-alarm rate moves between {pca_fa_min} and {pca_fa_max} over these thresholds, and not in one
   direction, because a lower threshold also merges separate alarms into longer ones.
 * With a {w_lo} h warning window PCA and the rule are each early for {pca_b_lo} and {rule_b_lo} of {n_fail} failures.
+* The lowest early-warning chance probability over all these detectors and settings is {ch_min} ({ch_min_at});
+  one low value among this many tries is not evidence.
 * The isolation forest depends on its seed: over {n_seeds} seeds it catches {if_min} to {if_max} failures at {if_fa_min} to
   {if_fa_max} false alarms per week. The main table uses seed {seed_main}.
 
@@ -233,9 +246,14 @@ def context(r: dict) -> dict:
     det_rows = "\n".join(
         f"| `{k}` | {v['failures_detected']}/{v['failures_total']} | {v['detected_before_start']} | "
         f"{fmt(v['median_lead_time_h'])} | {v['false_events']} | {v['clean_weeks']} | {fmt(v['false_alarms_per_week'])} | "
-        f"{v['alarm_share_of_clean_time']} | {fmt(v['chance_events_per_warning_window'])} | "
-        f"{v['chance_of_as_many_before_start']} ({v['chance_of_as_many_before_start_excl_last_segment']}) |"
+        f"{v['alarm_share_of_clean_time']} | {fmt(v['chance_events_per_warning_window'])} |"
         for k, v in s.items())
+    x4 = "_excl_last_segment"
+    before_keys = [k + x for k in ("placement_chance_before_start", "chance_of_as_many_before_start") for x in ("", x4)]
+    chance_rows = "\n".join(
+        f"| `{n}` | " + " | ".join(f"{v[k]} ({v[k + x4]})" for k in (
+            "placement_chance_before_start", "chance_of_as_many_before_start", "placement_chance_caught")) + " |"
+        for n, v in s.items())
 
     def cell(x):
         return "missed" if not x["detected"] else fmt(x["lead_time_h"])
@@ -253,6 +271,9 @@ def context(r: dict) -> dict:
             for v in point.values()) + " |"
     sens_rows = "\n".join([sens_row(f"Threshold quantile {k}", v) for k, v in sq.items()]
                           + [sens_row(f"Warning window {k} h", v) for k, v in sw.items()])
+    ch_min, ch_name, ch_label = min(
+        (v[k], n, f"{label} {x}") for label, table in (("quantile", sq), ("window", sw)) for x, point in table.items()
+        for n, v in point.items() for k in before_keys)
     row = fm["rows"][0]
     sig = ", ".join(f"{k} ({v})" for k, v in row["signals_in_top3_shift"].items())
     parts = ", ".join(f"{k} ({v})" for k, v in row["rule_parts_fired"].items())
@@ -295,13 +316,11 @@ def context(r: dict) -> dict:
         "pca_caught": pca["failures_detected"], "env_caught": env["failures_detected"],
         "env_fa": env["false_alarms_per_week"], "env_fe": env["false_events"], "rule_fe": rule["false_events"],
         "rule_before": rule["detected_before_start"], "env_before": env["detected_before_start"],
-        "pca_ch": pca["chance_of_as_many_before_start"], "rule_ch": rule["chance_of_as_many_before_start"],
-        "env_ch": env["chance_of_as_many_before_start"],
-        "pca_ch_x": pca["chance_of_as_many_before_start_excl_last_segment"],
-        "rule_ch_x": rule["chance_of_as_many_before_start_excl_last_segment"],
-        "env_ch_x": env["chance_of_as_many_before_start_excl_last_segment"],
-        "ch_min": min(v[k] for table in (sq, sw) for point in table.values() for v in point.values()
-                      for k in ("chance_of_as_many_before_start", "chance_of_as_many_before_start_excl_last_segment")),
+        **{f"{a}_{b}{c}": v[key + x] for a, v in (("pca", pca), ("rule", rule), ("env", env))
+           for b, key in (("pl", "placement_chance_before_start"), ("pc", "placement_chance_caught"))
+           for c, x in (("", ""), ("_x", x4))},
+        "chance_rows": chance_rows, "ch_min": ch_min, "ch_min_at": f"`{ch_name}`, {ch_label}",
+        "ch_min_main": min(v[k] for v in s.values() for k in before_keys),
         "q_hi": q_hi, "pca_fa_hi": sq[q_hi]["pca_t2_spe"]["false_alarms_per_week"],
         "rule_fa_hi": sq[q_hi]["domain_rule"]["false_alarms_per_week"],
         "pca_fa_min": min(pca_fas), "pca_fa_max": max(pca_fas),

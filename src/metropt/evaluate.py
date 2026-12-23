@@ -91,6 +91,38 @@ def chance_before(k: int, n: int, events: int, weeks: float, warn: pd.Timedelta)
     return round(float(stats.binom.sf(k - 1, n, p)), 2)
 
 
+def placements(t: pd.DatetimeIndex, start: pd.Timestamp, end: pd.Timestamp,
+               lengths: list[pd.Timedelta]) -> np.ndarray:
+    """Place a window of each length at every hour of one clean stretch [start, end].
+    Returns rows (windows placed, windows holding an alarm bin); `t` = sorted alarm times."""
+    out = []
+    for length in lengths:
+        w = pd.date_range(start, end - length, freq="1h")
+        out.append((len(w), int((t.searchsorted(w + length) > t.searchsorted(w)).sum())))
+    return np.array(out)
+
+
+def chance_by_placement(k: int, counts: np.ndarray) -> float | None:
+    """P(at least k windows hold an alarm), window i with probability hits_i / placed_i."""
+    if not counts[:, 0].all():
+        return None
+    dist = np.array([1.0])
+    for p in counts[:, 1] / counts[:, 0]:
+        dist = np.convolve(dist, [1 - p, p])
+    return round(float(dist[k:].sum()), 2)
+
+
+def placement_summary(caught: int, before: int, placed: list[np.ndarray]) -> dict:
+    """`placed` has one array per segment: row 0 = the warning window, then one row per
+    failure = the warning window plus the duration of that failure. The last segment has no failure."""
+    out = {}
+    for suffix, segs in (("", placed), ("_excl_last_segment", placed[:-1])):
+        c = np.sum(segs, axis=0)
+        out["placement_chance_before_start" + suffix] = chance_by_placement(before, c[[0] * (len(c) - 1)])
+        out["placement_chance_caught" + suffix] = chance_by_placement(caught, c[1:])
+    return out
+
+
 def summarise(rows: list[dict], warn: pd.Timedelta = WARN) -> dict:
     """Aggregate per-segment rows of one detector."""
     fr = [r for r in rows if r["failure_id"] is not None]
@@ -122,10 +154,12 @@ def run(features: pd.DataFrame, quantile: float = QUANTILE, warn: pd.Timedelta =
     cols = feature_columns(features.reset_index())
     X = features[cols]
     segs = segments(fails, features.index[-1] + BIN)
+    lengths = [warn] + [warn + (f["end"] - f["start"]) for _, f in fails.iterrows()]
     per_det: dict[str, list] = {}
+    placed: dict[str, list] = {}
     rule_parts: list[dict] = []
     for Det in detectors:
-        rows = []
+        rows, placed[Det.name] = [], []
         for seg in segs:
             tm = train_mask(X.index, seg["test_start"], fails, warn)
             det = Det(quantile, seed).fit(X[tm])
@@ -137,6 +171,8 @@ def run(features: pd.DataFrame, quantile: float = QUANTILE, warn: pd.Timedelta =
             r = score_segment(seg, alarm_events(alarm), X.index[sel], warn)
             clean = alarm if seg["fail_start"] is None else alarm[alarm.index + BIN <= seg["fail_start"] - warn]
             r["clean_alarm_h"] = round(int(clean.sum()) * (BIN / pd.Timedelta("1h")), 2)
+            clean_end = seg["test_end"] if seg["fail_start"] is None else seg["fail_start"] - warn
+            placed[Det.name].append(placements(clean.index[clean] + BIN, seg["test_start"], clean_end, lengths))
             r["train_bins"] = int(tm.sum())
             r["train_last_bin_end"] = str(X.index[tm][-1] + BIN)
             r["test_start"] = str(seg["test_start"])
@@ -150,6 +186,8 @@ def run(features: pd.DataFrame, quantile: float = QUANTILE, warn: pd.Timedelta =
                                    "oil_temp": bool((comp["oil_temp"] > 1).any())})
         per_det[Det.name] = rows
     summary = {name: summarise(rows, warn) for name, rows in per_det.items()}
+    for name, v in summary.items():
+        v.update(placement_summary(v["failures_detected"], v["detected_before_start"], placed[name]))
     return {
         "settings": {"bin_minutes": 10, "warning_window_h": int(warn / pd.Timedelta("1h")), "merge_gap_min": 60,
                      "first_test_days_before_failure_1": FIRST_TEST_DAYS,
@@ -165,7 +203,9 @@ def sensitivity(features: pd.DataFrame) -> dict:
     """The same evaluation with one setting changed at a time. Nothing is selected from it."""
     keep = ("failures_detected", "detected_before_start", "false_events", "false_alarms_per_week",
             "alarm_share_of_clean_time", "chance_of_as_many_before_start",
-            "chance_of_as_many_before_start_excl_last_segment")
+            "chance_of_as_many_before_start_excl_last_segment",
+            "placement_chance_before_start", "placement_chance_before_start_excl_last_segment",
+            "placement_chance_caught", "placement_chance_caught_excl_last_segment")
 
     def short(det: dict) -> dict:
         return {name: {k: v[k] for k in keep} for name, v in det["summary"].items()}

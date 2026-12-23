@@ -105,6 +105,33 @@ def test_summarise_counts_and_rates():
     assert s["chance_of_as_many_before_start_excl_last_segment"] == round(1 - np.exp(-3 * 1.5 * 3 / 7), 2)
 
 
+def test_placements_count_windows_that_hold_an_alarm():
+    H = pd.Timedelta("1h")
+    alarms = pd.DatetimeIndex([T0 + 5 * H, T0 + 5 * H + E.BIN])
+    # 10 h stretch: nine 2 h windows start at 0..8 h, those at 4 and 5 h hold the alarm (3 h ends just before it)
+    # one 10 h window fits; a 11 h window does not
+    got = E.placements(alarms, T0, T0 + 10 * H, [2 * H, 10 * H, 11 * H])
+    assert got.tolist() == [[9, 2], [1, 1], [0, 0]]
+
+
+def test_chance_by_placement_is_the_exact_tail():
+    c = np.array([[10, 5], [10, 2]])
+    assert E.chance_by_placement(0, c) == 1.0
+    assert E.chance_by_placement(1, c) == 0.6   # 1 - 0.5 * 0.8
+    assert E.chance_by_placement(2, c) == 0.1   # 0.5 * 0.2
+    assert E.chance_by_placement(1, np.array([[10, 5], [0, 0]])) is None
+
+
+def test_placement_summary_uses_the_right_windows_and_segments():
+    # two failures: row 0 = warning window, rows 1-2 = window plus failure; the last segment is all alarm
+    placed = [np.array([[10, 1], [10, 2], [10, 5]]), np.array([[10, 10], [10, 10], [10, 10]])]
+    s = E.placement_summary(caught=2, before=1, placed=placed)
+    assert s["placement_chance_before_start_excl_last_segment"] == 0.19   # 1 - 0.9 ** 2
+    assert s["placement_chance_caught_excl_last_segment"] == 0.1          # 0.2 * 0.5
+    assert s["placement_chance_before_start"] == 0.8                      # 1 - 0.45 ** 2 = 0.7975
+    assert s["placement_chance_caught"] == 0.45                           # 0.6 * 0.75
+
+
 # ---------------- split / leakage ----------------
 
 def test_segments_are_contiguous_and_cover_failures():

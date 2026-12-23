@@ -20,7 +20,11 @@
       "chance_events_per_warning_window": 0.42,
       "chance_of_as_many_before_start": 0.81,
       "chance_of_as_many_before_start_excl_last_segment": 0.87,
-      "alarm_share_of_clean_time": 0.022
+      "alarm_share_of_clean_time": 0.022,
+      "placement_chance_before_start": 0.7,
+      "placement_chance_caught": 0.1,
+      "placement_chance_before_start_excl_last_segment": 0.76,
+      "placement_chance_caught_excl_last_segment": 0.14
     },
     "pca_t2_spe": {
       "failures_detected": 4,
@@ -33,7 +37,11 @@
       "chance_events_per_warning_window": 2.53,
       "chance_of_as_many_before_start": 0.97,
       "chance_of_as_many_before_start_excl_last_segment": 0.13,
-      "alarm_share_of_clean_time": 0.0834
+      "alarm_share_of_clean_time": 0.0834,
+      "placement_chance_before_start": 0.22,
+      "placement_chance_caught": 0.06,
+      "placement_chance_before_start_excl_last_segment": 0.07,
+      "placement_chance_caught_excl_last_segment": 0.01
     },
     "isolation_forest": {
       "failures_detected": 1,
@@ -46,7 +54,11 @@
       "chance_events_per_warning_window": 0.71,
       "chance_of_as_many_before_start": 1.0,
       "chance_of_as_many_before_start_excl_last_segment": 1.0,
-      "alarm_share_of_clean_time": 0.0018
+      "alarm_share_of_clean_time": 0.0018,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_caught": 0.96,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught_excl_last_segment": 0.94
     },
     "domain_rule": {
       "failures_detected": 3,
@@ -59,7 +71,11 @@
       "chance_events_per_warning_window": 0.37,
       "chance_of_as_many_before_start": 0.36,
       "chance_of_as_many_before_start_excl_last_segment": 0.27,
-      "alarm_share_of_clean_time": 0.0044
+      "alarm_share_of_clean_time": 0.0044,
+      "placement_chance_before_start": 0.21,
+      "placement_chance_caught": 0.06,
+      "placement_chance_before_start_excl_last_segment": 0.16,
+      "placement_chance_caught_excl_last_segment": 0.04
     }
   },
   "per_segment": {

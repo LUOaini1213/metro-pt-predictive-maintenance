@@ -8,7 +8,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -17,7 +21,11 @@
         "false_alarms_per_week": 5.05,
         "alarm_share_of_clean_time": 0.18,
         "chance_of_as_many_before_start": 0.61,
-        "chance_of_as_many_before_start_excl_last_segment": 0.58
+        "chance_of_as_many_before_start_excl_last_segment": 0.58,
+        "placement_chance_before_start": 0.58,
+        "placement_chance_before_start_excl_last_segment": 0.49,
+        "placement_chance_caught": 0.73,
+        "placement_chance_caught_excl_last_segment": 0.66
       },
       "isolation_forest": {
         "failures_detected": 4,
@@ -26,7 +34,11 @@
         "false_alarms_per_week": 3.44,
         "alarm_share_of_clean_time": 0.0315,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 0.99,
+        "placement_chance_before_start_excl_last_segment": 0.99,
+        "placement_chance_caught": 0.39,
+        "placement_chance_caught_excl_last_segment": 0.39
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -35,7 +47,11 @@
         "false_alarms_per_week": 1.61,
         "alarm_share_of_clean_time": 0.0176,
         "chance_of_as_many_before_start": 0.68,
-        "chance_of_as_many_before_start_excl_last_segment": 0.66
+        "chance_of_as_many_before_start_excl_last_segment": 0.66,
+        "placement_chance_before_start": 0.4,
+        "placement_chance_before_start_excl_last_segment": 0.43,
+        "placement_chance_caught": 0.16,
+        "placement_chance_caught_excl_last_segment": 0.19
       }
     },
     "0.995": {
@@ -46,7 +62,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -55,7 +75,11 @@
         "false_alarms_per_week": 4.02,
         "alarm_share_of_clean_time": 0.1653,
         "chance_of_as_many_before_start": 0.45,
-        "chance_of_as_many_before_start_excl_last_segment": 0.36
+        "chance_of_as_many_before_start_excl_last_segment": 0.36,
+        "placement_chance_before_start": 0.31,
+        "placement_chance_before_start_excl_last_segment": 0.2,
+        "placement_chance_caught": 0.45,
+        "placement_chance_caught_excl_last_segment": 0.34
       },
       "isolation_forest": {
         "failures_detected": 4,
@@ -64,7 +88,11 @@
         "false_alarms_per_week": 3.5,
         "alarm_share_of_clean_time": 0.0281,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 0.99,
+        "placement_chance_before_start_excl_last_segment": 0.99,
+        "placement_chance_caught": 0.39,
+        "placement_chance_caught_excl_last_segment": 0.38
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -73,7 +101,11 @@
         "false_alarms_per_week": 1.32,
         "alarm_share_of_clean_time": 0.0088,
         "chance_of_as_many_before_start": 0.58,
-        "chance_of_as_many_before_start_excl_last_segment": 0.44
+        "chance_of_as_many_before_start_excl_last_segment": 0.44,
+        "placement_chance_before_start": 0.27,
+        "placement_chance_before_start_excl_last_segment": 0.24,
+        "placement_chance_caught": 0.09,
+        "placement_chance_caught_excl_last_segment": 0.08
       }
     },
     "0.998": {
@@ -84,7 +116,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -93,7 +129,11 @@
         "false_alarms_per_week": 2.52,
         "alarm_share_of_clean_time": 0.1369,
         "chance_of_as_many_before_start": 0.58,
-        "chance_of_as_many_before_start_excl_last_segment": 0.28
+        "chance_of_as_many_before_start_excl_last_segment": 0.28,
+        "placement_chance_before_start": 0.34,
+        "placement_chance_before_start_excl_last_segment": 0.14,
+        "placement_chance_caught": 0.12,
+        "placement_chance_caught_excl_last_segment": 0.04
       },
       "isolation_forest": {
         "failures_detected": 2,
@@ -102,7 +142,11 @@
         "false_alarms_per_week": 2.01,
         "alarm_share_of_clean_time": 0.0047,
         "chance_of_as_many_before_start": 0.97,
-        "chance_of_as_many_before_start_excl_last_segment": 0.98
+        "chance_of_as_many_before_start_excl_last_segment": 0.98,
+        "placement_chance_before_start": 0.95,
+        "placement_chance_before_start_excl_last_segment": 0.94,
+        "placement_chance_caught": 0.87,
+        "placement_chance_caught_excl_last_segment": 0.86
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -111,7 +155,11 @@
         "false_alarms_per_week": 0.92,
         "alarm_share_of_clean_time": 0.0048,
         "chance_of_as_many_before_start": 0.39,
-        "chance_of_as_many_before_start_excl_last_segment": 0.27
+        "chance_of_as_many_before_start_excl_last_segment": 0.27,
+        "placement_chance_before_start": 0.21,
+        "placement_chance_before_start_excl_last_segment": 0.16,
+        "placement_chance_caught": 0.06,
+        "placement_chance_caught_excl_last_segment": 0.04
       }
     },
     "0.999": {
@@ -122,7 +170,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -131,7 +183,11 @@
         "false_alarms_per_week": 5.91,
         "alarm_share_of_clean_time": 0.0834,
         "chance_of_as_many_before_start": 0.97,
-        "chance_of_as_many_before_start_excl_last_segment": 0.13
+        "chance_of_as_many_before_start_excl_last_segment": 0.13,
+        "placement_chance_before_start": 0.22,
+        "placement_chance_before_start_excl_last_segment": 0.07,
+        "placement_chance_caught": 0.06,
+        "placement_chance_caught_excl_last_segment": 0.01
       },
       "isolation_forest": {
         "failures_detected": 1,
@@ -140,7 +196,11 @@
         "false_alarms_per_week": 1.66,
         "alarm_share_of_clean_time": 0.0018,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 1.0,
+        "placement_chance_before_start_excl_last_segment": 1.0,
+        "placement_chance_caught": 0.96,
+        "placement_chance_caught_excl_last_segment": 0.94
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -149,7 +209,11 @@
         "false_alarms_per_week": 0.86,
         "alarm_share_of_clean_time": 0.0044,
         "chance_of_as_many_before_start": 0.36,
-        "chance_of_as_many_before_start_excl_last_segment": 0.27
+        "chance_of_as_many_before_start_excl_last_segment": 0.27,
+        "placement_chance_before_start": 0.21,
+        "placement_chance_before_start_excl_last_segment": 0.16,
+        "placement_chance_caught": 0.06,
+        "placement_chance_caught_excl_last_segment": 0.04
       }
     },
     "0.9995": {
@@ -160,7 +224,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -169,7 +237,11 @@
         "false_alarms_per_week": 0.8,
         "alarm_share_of_clean_time": 0.012,
         "chance_of_as_many_before_start": 0.08,
-        "chance_of_as_many_before_start_excl_last_segment": 0.07
+        "chance_of_as_many_before_start_excl_last_segment": 0.07,
+        "placement_chance_before_start": 0.04,
+        "placement_chance_before_start_excl_last_segment": 0.04,
+        "placement_chance_caught": 0.01,
+        "placement_chance_caught_excl_last_segment": 0.01
       },
       "isolation_forest": {
         "failures_detected": 0,
@@ -178,7 +250,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.0011,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 1.0,
+        "placement_chance_before_start_excl_last_segment": 1.0,
+        "placement_chance_caught": 1.0,
+        "placement_chance_caught_excl_last_segment": 1.0
       },
       "domain_rule": {
         "failures_detected": 2,
@@ -187,7 +263,11 @@
         "false_alarms_per_week": 0.86,
         "alarm_share_of_clean_time": 0.0043,
         "chance_of_as_many_before_start": 0.36,
-        "chance_of_as_many_before_start_excl_last_segment": 0.27
+        "chance_of_as_many_before_start_excl_last_segment": 0.27,
+        "placement_chance_before_start": 0.21,
+        "placement_chance_before_start_excl_last_segment": 0.16,
+        "placement_chance_caught": 0.3,
+        "placement_chance_caught_excl_last_segment": 0.24
       }
     }
   },
@@ -200,7 +280,11 @@
         "false_alarms_per_week": 0.92,
         "alarm_share_of_clean_time": 0.0209,
         "chance_of_as_many_before_start": 0.41,
-        "chance_of_as_many_before_start_excl_last_segment": 0.47
+        "chance_of_as_many_before_start_excl_last_segment": 0.47,
+        "placement_chance_before_start": 0.37,
+        "placement_chance_before_start_excl_last_segment": 0.41,
+        "placement_chance_caught": 0.02,
+        "placement_chance_caught_excl_last_segment": 0.03
       },
       "pca_t2_spe": {
         "failures_detected": 3,
@@ -209,7 +293,11 @@
         "false_alarms_per_week": 3.64,
         "alarm_share_of_clean_time": 0.1095,
         "chance_of_as_many_before_start": 0.88,
-        "chance_of_as_many_before_start_excl_last_segment": 0.44
+        "chance_of_as_many_before_start_excl_last_segment": 0.44,
+        "placement_chance_before_start": 0.69,
+        "placement_chance_before_start_excl_last_segment": 0.45,
+        "placement_chance_caught": 0.11,
+        "placement_chance_caught_excl_last_segment": 0.03
       },
       "isolation_forest": {
         "failures_detected": 1,
@@ -218,7 +306,11 @@
         "false_alarms_per_week": 1.63,
         "alarm_share_of_clean_time": 0.0018,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 1.0,
+        "placement_chance_before_start_excl_last_segment": 1.0,
+        "placement_chance_caught": 0.78,
+        "placement_chance_caught_excl_last_segment": 0.77
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -227,7 +319,11 @@
         "false_alarms_per_week": 0.92,
         "alarm_share_of_clean_time": 0.0045,
         "chance_of_as_many_before_start": 0.41,
-        "chance_of_as_many_before_start_excl_last_segment": 0.36
+        "chance_of_as_many_before_start_excl_last_segment": 0.36,
+        "placement_chance_before_start": 0.31,
+        "placement_chance_before_start_excl_last_segment": 0.28,
+        "placement_chance_caught": 0.01,
+        "placement_chance_caught_excl_last_segment": 0.01
       }
     },
     "48": {
@@ -238,7 +334,11 @@
         "false_alarms_per_week": 0.95,
         "alarm_share_of_clean_time": 0.0215,
         "chance_of_as_many_before_start": 0.66,
-        "chance_of_as_many_before_start_excl_last_segment": 0.73
+        "chance_of_as_many_before_start_excl_last_segment": 0.73,
+        "placement_chance_before_start": 0.57,
+        "placement_chance_before_start_excl_last_segment": 0.63,
+        "placement_chance_caught": 0.05,
+        "placement_chance_caught_excl_last_segment": 0.07
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -247,7 +347,11 @@
         "false_alarms_per_week": 5.92,
         "alarm_share_of_clean_time": 0.0879,
         "chance_of_as_many_before_start": 0.98,
-        "chance_of_as_many_before_start_excl_last_segment": 0.25
+        "chance_of_as_many_before_start_excl_last_segment": 0.25,
+        "placement_chance_before_start": 0.44,
+        "placement_chance_before_start_excl_last_segment": 0.21,
+        "placement_chance_caught": 0.03,
+        "placement_chance_caught_excl_last_segment": 0.01
       },
       "isolation_forest": {
         "failures_detected": 1,
@@ -256,7 +360,11 @@
         "false_alarms_per_week": 1.17,
         "alarm_share_of_clean_time": 0.0013,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 1.0,
+        "placement_chance_before_start_excl_last_segment": 1.0,
+        "placement_chance_caught": 0.82,
+        "placement_chance_caught_excl_last_segment": 0.8
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -265,7 +373,11 @@
         "false_alarms_per_week": 0.89,
         "alarm_share_of_clean_time": 0.0044,
         "chance_of_as_many_before_start": 0.64,
-        "chance_of_as_many_before_start_excl_last_segment": 0.57
+        "chance_of_as_many_before_start_excl_last_segment": 0.57,
+        "placement_chance_before_start": 0.48,
+        "placement_chance_before_start_excl_last_segment": 0.42,
+        "placement_chance_caught": 0.03,
+        "placement_chance_caught_excl_last_segment": 0.02
       }
     },
     "72": {
@@ -276,7 +388,11 @@
         "false_alarms_per_week": 0.98,
         "alarm_share_of_clean_time": 0.022,
         "chance_of_as_many_before_start": 0.81,
-        "chance_of_as_many_before_start_excl_last_segment": 0.87
+        "chance_of_as_many_before_start_excl_last_segment": 0.87,
+        "placement_chance_before_start": 0.7,
+        "placement_chance_before_start_excl_last_segment": 0.76,
+        "placement_chance_caught": 0.1,
+        "placement_chance_caught_excl_last_segment": 0.14
       },
       "pca_t2_spe": {
         "failures_detected": 4,
@@ -285,7 +401,11 @@
         "false_alarms_per_week": 5.91,
         "alarm_share_of_clean_time": 0.0834,
         "chance_of_as_many_before_start": 0.97,
-        "chance_of_as_many_before_start_excl_last_segment": 0.13
+        "chance_of_as_many_before_start_excl_last_segment": 0.13,
+        "placement_chance_before_start": 0.22,
+        "placement_chance_before_start_excl_last_segment": 0.07,
+        "placement_chance_caught": 0.06,
+        "placement_chance_caught_excl_last_segment": 0.01
       },
       "isolation_forest": {
         "failures_detected": 1,
@@ -294,7 +414,11 @@
         "false_alarms_per_week": 1.66,
         "alarm_share_of_clean_time": 0.0018,
         "chance_of_as_many_before_start": 1.0,
-        "chance_of_as_many_before_start_excl_last_segment": 1.0
+        "chance_of_as_many_before_start_excl_last_segment": 1.0,
+        "placement_chance_before_start": 1.0,
+        "placement_chance_before_start_excl_last_segment": 1.0,
+        "placement_chance_caught": 0.96,
+        "placement_chance_caught_excl_last_segment": 0.94
       },
       "domain_rule": {
         "failures_detected": 3,
@@ -303,7 +427,11 @@
         "false_alarms_per_week": 0.86,
         "alarm_share_of_clean_time": 0.0044,
         "chance_of_as_many_before_start": 0.36,
-        "chance_of_as_many_before_start_excl_last_segment": 0.27
+        "chance_of_as_many_before_start_excl_last_segment": 0.27,
+        "placement_chance_before_start": 0.21,
+        "placement_chance_before_start_excl_last_segment": 0.16,
+        "placement_chance_caught": 0.06,
+        "placement_chance_caught_excl_last_segment": 0.04
       }
     }
   },
@@ -315,7 +443,11 @@
       "false_alarms_per_week": 1.66,
       "alarm_share_of_clean_time": 0.0018,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 0.96,
+      "placement_chance_caught_excl_last_segment": 0.94
     },
     "1": {
       "failures_detected": 1,
@@ -324,7 +456,11 @@
       "false_alarms_per_week": 1.49,
       "alarm_share_of_clean_time": 0.0016,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 0.94,
+      "placement_chance_caught_excl_last_segment": 0.92
     },
     "2": {
       "failures_detected": 1,
@@ -333,7 +469,11 @@
       "false_alarms_per_week": 1.66,
       "alarm_share_of_clean_time": 0.0019,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 0.98,
+      "placement_chance_caught_excl_last_segment": 0.96
     },
     "3": {
       "failures_detected": 0,
@@ -342,7 +482,11 @@
       "false_alarms_per_week": 1.49,
       "alarm_share_of_clean_time": 0.0017,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 1.0,
+      "placement_chance_caught_excl_last_segment": 1.0
     },
     "4": {
       "failures_detected": 1,
@@ -351,7 +495,11 @@
       "false_alarms_per_week": 1.32,
       "alarm_share_of_clean_time": 0.0013,
       "chance_of_as_many_before_start": 0.9,
-      "chance_of_as_many_before_start_excl_last_segment": 0.9
+      "chance_of_as_many_before_start_excl_last_segment": 0.9,
+      "placement_chance_before_start": 0.87,
+      "placement_chance_before_start_excl_last_segment": 0.86,
+      "placement_chance_caught": 0.93,
+      "placement_chance_caught_excl_last_segment": 0.93
     },
     "5": {
       "failures_detected": 1,
@@ -360,7 +508,11 @@
       "false_alarms_per_week": 1.49,
       "alarm_share_of_clean_time": 0.0017,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 0.96,
+      "placement_chance_caught_excl_last_segment": 0.94
     },
     "6": {
       "failures_detected": 0,
@@ -369,7 +521,11 @@
       "false_alarms_per_week": 1.61,
       "alarm_share_of_clean_time": 0.0018,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 1.0,
+      "placement_chance_caught_excl_last_segment": 1.0
     },
     "7": {
       "failures_detected": 2,
@@ -378,7 +534,11 @@
       "false_alarms_per_week": 1.66,
       "alarm_share_of_clean_time": 0.0018,
       "chance_of_as_many_before_start": 0.94,
-      "chance_of_as_many_before_start_excl_last_segment": 0.95
+      "chance_of_as_many_before_start_excl_last_segment": 0.95,
+      "placement_chance_before_start": 0.91,
+      "placement_chance_before_start_excl_last_segment": 0.88,
+      "placement_chance_caught": 0.78,
+      "placement_chance_caught_excl_last_segment": 0.7
     },
     "8": {
       "failures_detected": 0,
@@ -387,7 +547,11 @@
       "false_alarms_per_week": 1.38,
       "alarm_share_of_clean_time": 0.0015,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 1.0,
+      "placement_chance_caught_excl_last_segment": 1.0
     },
     "9": {
       "failures_detected": 0,
@@ -396,7 +560,11 @@
       "false_alarms_per_week": 1.32,
       "alarm_share_of_clean_time": 0.0014,
       "chance_of_as_many_before_start": 1.0,
-      "chance_of_as_many_before_start_excl_last_segment": 1.0
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught": 1.0,
+      "placement_chance_caught_excl_last_segment": 1.0
     }
   }
 }
