@@ -17,7 +17,14 @@
       "false_events": 17,
       "clean_weeks": 17.43,
       "false_alarms_per_week": 0.98,
-      "chance_events_per_warning_window": 0.42
+      "chance_events_per_warning_window": 0.42,
+      "chance_of_as_many_before_start": 0.81,
+      "chance_of_as_many_before_start_excl_last_segment": 0.87,
+      "alarm_share_of_clean_time": 0.022,
+      "placement_chance_before_start": 0.7,
+      "placement_chance_caught": 0.1,
+      "placement_chance_before_start_excl_last_segment": 0.76,
+      "placement_chance_caught_excl_last_segment": 0.14
     },
     "pca_t2_spe": {
       "failures_detected": 4,
@@ -27,7 +34,14 @@
       "false_events": 103,
       "clean_weeks": 17.43,
       "false_alarms_per_week": 5.91,
-      "chance_events_per_warning_window": 2.53
+      "chance_events_per_warning_window": 2.53,
+      "chance_of_as_many_before_start": 0.97,
+      "chance_of_as_many_before_start_excl_last_segment": 0.13,
+      "alarm_share_of_clean_time": 0.0834,
+      "placement_chance_before_start": 0.22,
+      "placement_chance_caught": 0.06,
+      "placement_chance_before_start_excl_last_segment": 0.07,
+      "placement_chance_caught_excl_last_segment": 0.01
     },
     "isolation_forest": {
       "failures_detected": 1,
@@ -37,7 +51,14 @@
       "false_events": 29,
       "clean_weeks": 17.43,
       "false_alarms_per_week": 1.66,
-      "chance_events_per_warning_window": 0.71
+      "chance_events_per_warning_window": 0.71,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0,
+      "alarm_share_of_clean_time": 0.0018,
+      "placement_chance_before_start": 1.0,
+      "placement_chance_caught": 0.96,
+      "placement_chance_before_start_excl_last_segment": 1.0,
+      "placement_chance_caught_excl_last_segment": 0.94
     },
     "domain_rule": {
       "failures_detected": 3,
@@ -47,7 +68,14 @@
       "false_events": 15,
       "clean_weeks": 17.43,
       "false_alarms_per_week": 0.86,
-      "chance_events_per_warning_window": 0.37
+      "chance_events_per_warning_window": 0.37,
+      "chance_of_as_many_before_start": 0.36,
+      "chance_of_as_many_before_start_excl_last_segment": 0.27,
+      "alarm_share_of_clean_time": 0.0044,
+      "placement_chance_before_start": 0.21,
+      "placement_chance_caught": 0.06,
+      "placement_chance_before_start_excl_last_segment": 0.16,
+      "placement_chance_caught_excl_last_segment": 0.04
     }
   },
   "per_segment": {
@@ -58,6 +86,7 @@
         "lead_time_h": 7.33,
         "false_events": 7,
         "clean_weeks": 3.174,
+        "clean_alarm_h": 22.5,
         "train_bins": 5727,
         "train_last_bin_end": "2020-03-19 00:00:00",
         "test_start": "2020-03-19 00:00:00"
@@ -68,6 +97,7 @@
         "lead_time_h": -0.33,
         "false_events": 6,
         "clean_weeks": 4.076,
+        "clean_alarm_h": 34.67,
         "train_bins": 8926,
         "train_last_bin_end": "2020-04-14 19:50:00",
         "test_start": "2020-04-18 23:59:00"
@@ -78,6 +108,7 @@
         "lead_time_h": null,
         "false_events": 0,
         "clean_weeks": 0.425,
+        "clean_alarm_h": 0.0,
         "train_bins": 13035,
         "train_last_bin_end": "2020-05-26 23:30:00",
         "test_start": "2020-05-30 06:00:00"
@@ -88,6 +119,7 @@
         "lead_time_h": -0.5,
         "false_events": 1,
         "clean_weeks": 4.093,
+        "clean_alarm_h": 0.33,
         "train_bins": 13462,
         "train_last_bin_end": "2020-06-02 10:00:00",
         "test_start": "2020-06-07 14:30:00"
@@ -98,6 +130,7 @@
         "lead_time_h": null,
         "false_events": 3,
         "clean_weeks": 5.66,
+        "clean_alarm_h": 7.0,
         "train_bins": 17588,
         "train_last_bin_end": "2020-07-12 14:30:00",
         "test_start": "2020-07-15 19:00:00"
@@ -110,6 +143,7 @@
         "lead_time_h": 14.0,
         "false_events": 4,
         "clean_weeks": 3.174,
+        "clean_alarm_h": 3.67,
         "train_bins": 5727,
         "train_last_bin_end": "2020-03-19 00:00:00",
         "test_start": "2020-03-19 00:00:00"
@@ -120,6 +154,7 @@
         "lead_time_h": 72.0,
         "false_events": 6,
         "clean_weeks": 4.076,
+        "clean_alarm_h": 34.5,
         "train_bins": 8926,
         "train_last_bin_end": "2020-04-14 19:50:00",
         "test_start": "2020-04-18 23:59:00"
@@ -130,6 +165,7 @@
         "lead_time_h": -33.83,
         "false_events": 0,
         "clean_weeks": 0.425,
+        "clean_alarm_h": 0.0,
         "train_bins": 13035,
         "train_last_bin_end": "2020-05-26 23:30:00",
         "test_start": "2020-05-30 06:00:00"
@@ -140,6 +176,7 @@
         "lead_time_h": 35.67,
         "false_events": 2,
         "clean_weeks": 4.093,
+        "clean_alarm_h": 1.17,
         "train_bins": 13462,
         "train_last_bin_end": "2020-06-02 10:00:00",
         "test_start": "2020-06-07 14:30:00"
@@ -150,6 +187,7 @@
         "lead_time_h": null,
         "false_events": 91,
         "clean_weeks": 5.66,
+        "clean_alarm_h": 204.83,
         "train_bins": 17588,
         "train_last_bin_end": "2020-07-12 14:30:00",
         "test_start": "2020-07-15 19:00:00"
@@ -162,6 +200,7 @@
         "lead_time_h": null,
         "false_events": 4,
         "clean_weeks": 3.174,
+        "clean_alarm_h": 1.0,
         "train_bins": 5727,
         "train_last_bin_end": "2020-03-19 00:00:00",
         "test_start": "2020-03-19 00:00:00"
@@ -172,6 +211,7 @@
         "lead_time_h": null,
         "false_events": 11,
         "clean_weeks": 4.076,
+        "clean_alarm_h": 2.0,
         "train_bins": 8926,
         "train_last_bin_end": "2020-04-14 19:50:00",
         "test_start": "2020-04-18 23:59:00"
@@ -182,6 +222,7 @@
         "lead_time_h": -33.83,
         "false_events": 0,
         "clean_weeks": 0.425,
+        "clean_alarm_h": 0.0,
         "train_bins": 13035,
         "train_last_bin_end": "2020-05-26 23:30:00",
         "test_start": "2020-05-30 06:00:00"
@@ -192,6 +233,7 @@
         "lead_time_h": null,
         "false_events": 5,
         "clean_weeks": 4.093,
+        "clean_alarm_h": 0.83,
         "train_bins": 13462,
         "train_last_bin_end": "2020-06-02 10:00:00",
         "test_start": "2020-06-07 14:30:00"
@@ -202,6 +244,7 @@
         "lead_time_h": null,
         "false_events": 9,
         "clean_weeks": 5.66,
+        "clean_alarm_h": 1.5,
         "train_bins": 17588,
         "train_last_bin_end": "2020-07-12 14:30:00",
         "test_start": "2020-07-15 19:00:00"
@@ -214,6 +257,7 @@
         "lead_time_h": -15.17,
         "false_events": 2,
         "clean_weeks": 3.174,
+        "clean_alarm_h": 9.0,
         "train_bins": 5727,
         "train_last_bin_end": "2020-03-19 00:00:00",
         "test_start": "2020-03-19 00:00:00"
@@ -224,6 +268,7 @@
         "lead_time_h": null,
         "false_events": 2,
         "clean_weeks": 4.076,
+        "clean_alarm_h": 0.67,
         "train_bins": 8926,
         "train_last_bin_end": "2020-04-14 19:50:00",
         "test_start": "2020-04-18 23:59:00"
@@ -234,6 +279,7 @@
         "lead_time_h": 62.33,
         "false_events": 0,
         "clean_weeks": 0.425,
+        "clean_alarm_h": 0.0,
         "train_bins": 13035,
         "train_last_bin_end": "2020-05-26 23:30:00",
         "test_start": "2020-05-30 06:00:00"
@@ -244,6 +290,7 @@
         "lead_time_h": 36.0,
         "false_events": 4,
         "clean_weeks": 4.093,
+        "clean_alarm_h": 1.0,
         "train_bins": 13462,
         "train_last_bin_end": "2020-06-02 10:00:00",
         "test_start": "2020-06-07 14:30:00"
@@ -254,6 +301,7 @@
         "lead_time_h": null,
         "false_events": 7,
         "clean_weeks": 5.66,
+        "clean_alarm_h": 2.33,
         "train_bins": 17588,
         "train_last_bin_end": "2020-07-12 14:30:00",
         "test_start": "2020-07-15 19:00:00"

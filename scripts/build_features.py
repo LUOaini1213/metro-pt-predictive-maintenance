@@ -95,7 +95,8 @@ def main() -> None:
     df = pd.read_csv(a.csv, index_col=0, parse_dates=["timestamp"])
     df = df.sort_values("timestamp").reset_index(drop=True)
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "data_qa.json").write_text(json.dumps(qa(df), indent=2) + "\n", encoding="utf-8")
+    (ROOT / "results" / "data_qa.json").write_text(json.dumps(qa(df), indent=2) + "\n", encoding="utf-8",
+                                                     newline="\n")
     f = features(df)
     f.to_csv(ROOT / "data" / "derived" / "features_10min.csv.gz", index=False,
              compression={"method": "gzip", "mtime": 0})

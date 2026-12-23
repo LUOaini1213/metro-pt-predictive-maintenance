@@ -23,7 +23,7 @@ PDF `b00fac0e8899854078309bef4adaa480d82ecf14dc81c5097c3646973e824127`.
 * **Failure table details.** Rows are numbered #1, #1, #3, #4 in source 3. The report note on the
   second failure (29-30 May) says "Maintenance on 30Apr at 12:00", which predates the failure;
   likely a typo, not used. No timezone is given for any timestamp.
-* **Oil leak events.** The task brief mentions oil leaks; the MetroPT-3 failure table lists air
+* **Oil leak events.** The MetroPT-3 failure table lists air
   leaks only. Whether oil-leak events exist in other MetroPT releases (source 5) was not checked,
   because source 5 redirected to a login page when fetched and was not read.
 * **Oil_level polarity.** Source 3 says the signal is active when oil is low, yet it is active in

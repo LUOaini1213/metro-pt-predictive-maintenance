@@ -88,16 +88,48 @@ def test_score_segment_after_last_failure_all_false():
 
 
 def test_summarise_counts_and_rates():
-    rows = [{"failure_id": 1, "detected": True, "lead_time_h": 0.0, "false_events": 2, "clean_weeks": 1.0},
-            {"failure_id": 2, "detected": True, "lead_time_h": 10.0, "false_events": 0, "clean_weeks": 0.5},
-            {"failure_id": 3, "detected": False, "lead_time_h": None, "false_events": 1, "clean_weeks": 0.5},
-            {"failure_id": None, "detected": None, "lead_time_h": None, "false_events": 4, "clean_weeks": 2.0}]
+    rows = [{"failure_id": 1, "detected": True, "lead_time_h": 0.0, "false_events": 2, "clean_weeks": 1.0, "clean_alarm_h": 5.0},
+            {"failure_id": 2, "detected": True, "lead_time_h": 10.0, "false_events": 0, "clean_weeks": 0.5, "clean_alarm_h": 0.0},
+            {"failure_id": 3, "detected": False, "lead_time_h": None, "false_events": 1, "clean_weeks": 0.5, "clean_alarm_h": 0.0},
+            {"failure_id": None, "detected": None, "lead_time_h": None, "false_events": 4, "clean_weeks": 2.0, "clean_alarm_h": 62.2}]
     s = E.summarise(rows)
     assert s["failures_detected"] == 2 and s["failures_total"] == 3
     assert s["detected_before_start"] == 1  # a lead of exactly 0 h is not "before"
     assert s["median_lead_time_h"] == 5.0
     assert s["false_events"] == 7 and s["clean_weeks"] == 4.0 and s["false_alarms_per_week"] == 1.75
     assert s["chance_events_per_warning_window"] == 0.75
+    assert s["alarm_share_of_clean_time"] == 0.1  # 67.2 h of 4 weeks
+    # one of three before the start: 1 - P(no alarm in any window) = 1 - exp(-3 * 0.75)
+    assert s["chance_of_as_many_before_start"] == round(1 - np.exp(-3 * 0.75), 2) == 0.89
+    # 3 events in the 2 clean weeks before the failures
+    assert s["chance_of_as_many_before_start_excl_last_segment"] == round(1 - np.exp(-3 * 1.5 * 3 / 7), 2)
+
+
+def test_placements_count_windows_that_hold_an_alarm():
+    H = pd.Timedelta("1h")
+    alarms = pd.DatetimeIndex([T0 + 5 * H, T0 + 5 * H + E.BIN])
+    # 10 h stretch: nine 2 h windows start at 0..8 h, those at 4 and 5 h hold the alarm (3 h ends just before it)
+    # one 10 h window fits; a 11 h window does not
+    got = E.placements(alarms, T0, T0 + 10 * H, [2 * H, 10 * H, 11 * H])
+    assert got.tolist() == [[9, 2], [1, 1], [0, 0]]
+
+
+def test_chance_by_placement_is_the_exact_tail():
+    c = np.array([[10, 5], [10, 2]])
+    assert E.chance_by_placement(0, c) == 1.0
+    assert E.chance_by_placement(1, c) == 0.6   # 1 - 0.5 * 0.8
+    assert E.chance_by_placement(2, c) == 0.1   # 0.5 * 0.2
+    assert E.chance_by_placement(1, np.array([[10, 5], [0, 0]])) is None
+
+
+def test_placement_summary_uses_the_right_windows_and_segments():
+    # two failures: row 0 = warning window, rows 1-2 = window plus failure; the last segment is all alarm
+    placed = [np.array([[10, 1], [10, 2], [10, 5]]), np.array([[10, 10], [10, 10], [10, 10]])]
+    s = E.placement_summary(caught=2, before=1, placed=placed)
+    assert s["placement_chance_before_start_excl_last_segment"] == 0.19   # 1 - 0.9 ** 2
+    assert s["placement_chance_caught_excl_last_segment"] == 0.1          # 0.2 * 0.5
+    assert s["placement_chance_before_start"] == 0.8                      # 1 - 0.45 ** 2 = 0.7975
+    assert s["placement_chance_caught"] == 0.45                           # 0.6 * 0.75
 
 
 # ---------------- split / leakage ----------------

@@ -20,6 +20,15 @@ def test_results_reproduce(computed, name):
     assert run_analysis.dump(computed[name]) == committed
 
 
+def test_main_run_is_one_point_of_the_sensitivity_sweep(computed):
+    s = json.loads((ROOT / "results" / "sensitivity.json").read_text(encoding="utf-8"))
+    main = computed["detection.json"]["summary"]
+    for point in (s["threshold_quantile"]["0.999"], s["warning_window_h"]["72"],
+                  {"isolation_forest": s["isolation_forest_seed"]["0"]}):
+        for name, row in point.items():
+            assert row == {k: main[name][k] for k in row}
+
+
 def test_no_training_bin_after_test_start(computed):
     for rows in computed["detection.json"]["per_segment"].values():
         for r in rows:
@@ -40,3 +49,8 @@ def test_reliability_shape(computed):
 
 def test_fmea_disclaimer(computed):
     assert "not an operator FMEA" in computed["fmea.json"]["disclaimer"]
+
+
+def test_sensitivity_reproduces():  # last: the slowest test
+    committed = (ROOT / "results" / "sensitivity.json").read_text(encoding="utf-8")
+    assert run_analysis.dump(run_analysis.compute_sensitivity()["sensitivity.json"]) == committed

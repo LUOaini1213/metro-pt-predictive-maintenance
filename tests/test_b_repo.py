@@ -26,7 +26,7 @@ def tracked_text_files():
 
 
 def test_no_absolute_local_paths():
-    pat = re.compile(r"([A-Za-z]:[\\/](Users|Documents)|/home/[a-z]|/Users/[A-Za-z])")
+    pat = re.compile(r"([A-Za-z]:[\\/]+(Users|Documents)|/home/[a-z]|/Users/[A-Za-z])")
     bad = [str(p.relative_to(ROOT)) for p in tracked_text_files()
            if pat.search(p.read_text(encoding="utf-8", errors="ignore"))]
     assert bad == []
