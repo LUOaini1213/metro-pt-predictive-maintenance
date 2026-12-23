@@ -1,0 +1,402 @@
+{
+  "threshold_quantile": {
+    "0.99": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 4,
+        "false_events": 88,
+        "false_alarms_per_week": 5.05,
+        "alarm_share_of_clean_time": 0.18,
+        "chance_of_as_many_before_start": 0.61,
+        "chance_of_as_many_before_start_excl_last_segment": 0.58
+      },
+      "isolation_forest": {
+        "failures_detected": 4,
+        "detected_before_start": 1,
+        "false_events": 60,
+        "false_alarms_per_week": 3.44,
+        "alarm_share_of_clean_time": 0.0315,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 2,
+        "false_events": 28,
+        "false_alarms_per_week": 1.61,
+        "alarm_share_of_clean_time": 0.0176,
+        "chance_of_as_many_before_start": 0.68,
+        "chance_of_as_many_before_start_excl_last_segment": 0.66
+      }
+    },
+    "0.995": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 4,
+        "false_events": 70,
+        "false_alarms_per_week": 4.02,
+        "alarm_share_of_clean_time": 0.1653,
+        "chance_of_as_many_before_start": 0.45,
+        "chance_of_as_many_before_start_excl_last_segment": 0.36
+      },
+      "isolation_forest": {
+        "failures_detected": 4,
+        "detected_before_start": 1,
+        "false_events": 61,
+        "false_alarms_per_week": 3.5,
+        "alarm_share_of_clean_time": 0.0281,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 2,
+        "false_events": 23,
+        "false_alarms_per_week": 1.32,
+        "alarm_share_of_clean_time": 0.0088,
+        "chance_of_as_many_before_start": 0.58,
+        "chance_of_as_many_before_start_excl_last_segment": 0.44
+      }
+    },
+    "0.998": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 3,
+        "false_events": 44,
+        "false_alarms_per_week": 2.52,
+        "alarm_share_of_clean_time": 0.1369,
+        "chance_of_as_many_before_start": 0.58,
+        "chance_of_as_many_before_start_excl_last_segment": 0.28
+      },
+      "isolation_forest": {
+        "failures_detected": 2,
+        "detected_before_start": 1,
+        "false_events": 35,
+        "false_alarms_per_week": 2.01,
+        "alarm_share_of_clean_time": 0.0047,
+        "chance_of_as_many_before_start": 0.97,
+        "chance_of_as_many_before_start_excl_last_segment": 0.98
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 2,
+        "false_events": 16,
+        "false_alarms_per_week": 0.92,
+        "alarm_share_of_clean_time": 0.0048,
+        "chance_of_as_many_before_start": 0.39,
+        "chance_of_as_many_before_start_excl_last_segment": 0.27
+      }
+    },
+    "0.999": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 3,
+        "false_events": 103,
+        "false_alarms_per_week": 5.91,
+        "alarm_share_of_clean_time": 0.0834,
+        "chance_of_as_many_before_start": 0.97,
+        "chance_of_as_many_before_start_excl_last_segment": 0.13
+      },
+      "isolation_forest": {
+        "failures_detected": 1,
+        "detected_before_start": 0,
+        "false_events": 29,
+        "false_alarms_per_week": 1.66,
+        "alarm_share_of_clean_time": 0.0018,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 2,
+        "false_events": 15,
+        "false_alarms_per_week": 0.86,
+        "alarm_share_of_clean_time": 0.0044,
+        "chance_of_as_many_before_start": 0.36,
+        "chance_of_as_many_before_start_excl_last_segment": 0.27
+      }
+    },
+    "0.9995": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 3,
+        "false_events": 14,
+        "false_alarms_per_week": 0.8,
+        "alarm_share_of_clean_time": 0.012,
+        "chance_of_as_many_before_start": 0.08,
+        "chance_of_as_many_before_start_excl_last_segment": 0.07
+      },
+      "isolation_forest": {
+        "failures_detected": 0,
+        "detected_before_start": 0,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.0011,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 2,
+        "detected_before_start": 2,
+        "false_events": 15,
+        "false_alarms_per_week": 0.86,
+        "alarm_share_of_clean_time": 0.0043,
+        "chance_of_as_many_before_start": 0.36,
+        "chance_of_as_many_before_start_excl_last_segment": 0.27
+      }
+    }
+  },
+  "warning_window_h": {
+    "24": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.92,
+        "alarm_share_of_clean_time": 0.0209,
+        "chance_of_as_many_before_start": 0.41,
+        "chance_of_as_many_before_start_excl_last_segment": 0.47
+      },
+      "pca_t2_spe": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 67,
+        "false_alarms_per_week": 3.64,
+        "alarm_share_of_clean_time": 0.1095,
+        "chance_of_as_many_before_start": 0.88,
+        "chance_of_as_many_before_start_excl_last_segment": 0.44
+      },
+      "isolation_forest": {
+        "failures_detected": 1,
+        "detected_before_start": 0,
+        "false_events": 30,
+        "false_alarms_per_week": 1.63,
+        "alarm_share_of_clean_time": 0.0018,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.92,
+        "alarm_share_of_clean_time": 0.0045,
+        "chance_of_as_many_before_start": 0.41,
+        "chance_of_as_many_before_start_excl_last_segment": 0.36
+      }
+    },
+    "48": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.95,
+        "alarm_share_of_clean_time": 0.0215,
+        "chance_of_as_many_before_start": 0.66,
+        "chance_of_as_many_before_start_excl_last_segment": 0.73
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 2,
+        "false_events": 106,
+        "false_alarms_per_week": 5.92,
+        "alarm_share_of_clean_time": 0.0879,
+        "chance_of_as_many_before_start": 0.98,
+        "chance_of_as_many_before_start_excl_last_segment": 0.25
+      },
+      "isolation_forest": {
+        "failures_detected": 1,
+        "detected_before_start": 0,
+        "false_events": 21,
+        "false_alarms_per_week": 1.17,
+        "alarm_share_of_clean_time": 0.0013,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 16,
+        "false_alarms_per_week": 0.89,
+        "alarm_share_of_clean_time": 0.0044,
+        "chance_of_as_many_before_start": 0.64,
+        "chance_of_as_many_before_start_excl_last_segment": 0.57
+      }
+    },
+    "72": {
+      "envelope_baseline": {
+        "failures_detected": 3,
+        "detected_before_start": 1,
+        "false_events": 17,
+        "false_alarms_per_week": 0.98,
+        "alarm_share_of_clean_time": 0.022,
+        "chance_of_as_many_before_start": 0.81,
+        "chance_of_as_many_before_start_excl_last_segment": 0.87
+      },
+      "pca_t2_spe": {
+        "failures_detected": 4,
+        "detected_before_start": 3,
+        "false_events": 103,
+        "false_alarms_per_week": 5.91,
+        "alarm_share_of_clean_time": 0.0834,
+        "chance_of_as_many_before_start": 0.97,
+        "chance_of_as_many_before_start_excl_last_segment": 0.13
+      },
+      "isolation_forest": {
+        "failures_detected": 1,
+        "detected_before_start": 0,
+        "false_events": 29,
+        "false_alarms_per_week": 1.66,
+        "alarm_share_of_clean_time": 0.0018,
+        "chance_of_as_many_before_start": 1.0,
+        "chance_of_as_many_before_start_excl_last_segment": 1.0
+      },
+      "domain_rule": {
+        "failures_detected": 3,
+        "detected_before_start": 2,
+        "false_events": 15,
+        "false_alarms_per_week": 0.86,
+        "alarm_share_of_clean_time": 0.0044,
+        "chance_of_as_many_before_start": 0.36,
+        "chance_of_as_many_before_start_excl_last_segment": 0.27
+      }
+    }
+  },
+  "isolation_forest_seed": {
+    "0": {
+      "failures_detected": 1,
+      "detected_before_start": 0,
+      "false_events": 29,
+      "false_alarms_per_week": 1.66,
+      "alarm_share_of_clean_time": 0.0018,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "1": {
+      "failures_detected": 1,
+      "detected_before_start": 0,
+      "false_events": 26,
+      "false_alarms_per_week": 1.49,
+      "alarm_share_of_clean_time": 0.0016,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "2": {
+      "failures_detected": 1,
+      "detected_before_start": 0,
+      "false_events": 29,
+      "false_alarms_per_week": 1.66,
+      "alarm_share_of_clean_time": 0.0019,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "3": {
+      "failures_detected": 0,
+      "detected_before_start": 0,
+      "false_events": 26,
+      "false_alarms_per_week": 1.49,
+      "alarm_share_of_clean_time": 0.0017,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "4": {
+      "failures_detected": 1,
+      "detected_before_start": 1,
+      "false_events": 23,
+      "false_alarms_per_week": 1.32,
+      "alarm_share_of_clean_time": 0.0013,
+      "chance_of_as_many_before_start": 0.9,
+      "chance_of_as_many_before_start_excl_last_segment": 0.9
+    },
+    "5": {
+      "failures_detected": 1,
+      "detected_before_start": 0,
+      "false_events": 26,
+      "false_alarms_per_week": 1.49,
+      "alarm_share_of_clean_time": 0.0017,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "6": {
+      "failures_detected": 0,
+      "detected_before_start": 0,
+      "false_events": 28,
+      "false_alarms_per_week": 1.61,
+      "alarm_share_of_clean_time": 0.0018,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "7": {
+      "failures_detected": 2,
+      "detected_before_start": 1,
+      "false_events": 29,
+      "false_alarms_per_week": 1.66,
+      "alarm_share_of_clean_time": 0.0018,
+      "chance_of_as_many_before_start": 0.94,
+      "chance_of_as_many_before_start_excl_last_segment": 0.95
+    },
+    "8": {
+      "failures_detected": 0,
+      "detected_before_start": 0,
+      "false_events": 24,
+      "false_alarms_per_week": 1.38,
+      "alarm_share_of_clean_time": 0.0015,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    },
+    "9": {
+      "failures_detected": 0,
+      "detected_before_start": 0,
+      "false_events": 23,
+      "false_alarms_per_week": 1.32,
+      "alarm_share_of_clean_time": 0.0014,
+      "chance_of_as_many_before_start": 1.0,
+      "chance_of_as_many_before_start_excl_last_segment": 1.0
+    }
+  }
+}

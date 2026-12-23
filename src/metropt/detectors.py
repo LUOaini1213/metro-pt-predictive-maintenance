@@ -22,6 +22,9 @@ def smooth(score: pd.Series) -> pd.Series:
 
 
 class _Scaled:
+    def __init__(self, quantile: float = QUANTILE, seed: int = 0) -> None:
+        self.quantile, self.seed = quantile, seed
+
     def _fit_scale(self, X: pd.DataFrame) -> None:
         self.mu = X.mean()
         sd = X.std(ddof=0)
@@ -56,9 +59,9 @@ class PcaT2(_Scaled):
         z = self._z(X)
         self.pca = PCA(n_components=PCA_VAR, svd_solver="full").fit(z)
         t2, spe = self._parts(z)
-        self.q_t2 = float(np.quantile(t2, QUANTILE))
-        self.q_spe = float(np.quantile(spe, QUANTILE))
-        self.threshold = float(np.nanquantile(self.score(X), QUANTILE))
+        self.q_t2 = float(np.quantile(t2, self.quantile))
+        self.q_spe = float(np.quantile(spe, self.quantile))
+        self.threshold = float(np.nanquantile(self.score(X), self.quantile))
         return self
 
     def _parts(self, z: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -79,8 +82,8 @@ class IForest(_Scaled):
 
     def fit(self, X: pd.DataFrame) -> "IForest":
         self._fit_scale(X)
-        self.m = IsolationForest(n_estimators=200, max_samples=256, random_state=0).fit(self._z(X))
-        self.threshold = float(np.nanquantile(self.score(X), QUANTILE))
+        self.m = IsolationForest(n_estimators=200, max_samples=256, random_state=self.seed).fit(self._z(X))
+        self.threshold = float(np.nanquantile(self.score(X), self.quantile))
         return self
 
     def score(self, X: pd.DataFrame) -> pd.Series:
@@ -96,6 +99,9 @@ class DomainRule:
     Alarm when any part fires."""
     name = "domain_rule"
 
+    def __init__(self, quantile: float = QUANTILE, seed: int = 0) -> None:
+        self.quantile, self.seed = quantile, seed
+
     @staticmethod
     def _parts(X: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame({
@@ -106,9 +112,9 @@ class DomainRule:
 
     def fit(self, X: pd.DataFrame) -> "DomainRule":
         p = self._parts(X)
-        self.q = {"air_duty": float(p["air_duty"].quantile(QUANTILE)),
+        self.q = {"air_duty": float(p["air_duty"].quantile(self.quantile)),
                   "pressure_lps": 1.0,
-                  "oil_temp": float(p["oil_temp"].quantile(QUANTILE))}
+                  "oil_temp": float(p["oil_temp"].quantile(self.quantile))}
         self.threshold = 1.0
         return self
 

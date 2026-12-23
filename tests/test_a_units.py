@@ -88,16 +88,21 @@ def test_score_segment_after_last_failure_all_false():
 
 
 def test_summarise_counts_and_rates():
-    rows = [{"failure_id": 1, "detected": True, "lead_time_h": 0.0, "false_events": 2, "clean_weeks": 1.0},
-            {"failure_id": 2, "detected": True, "lead_time_h": 10.0, "false_events": 0, "clean_weeks": 0.5},
-            {"failure_id": 3, "detected": False, "lead_time_h": None, "false_events": 1, "clean_weeks": 0.5},
-            {"failure_id": None, "detected": None, "lead_time_h": None, "false_events": 4, "clean_weeks": 2.0}]
+    rows = [{"failure_id": 1, "detected": True, "lead_time_h": 0.0, "false_events": 2, "clean_weeks": 1.0, "clean_alarm_h": 5.0},
+            {"failure_id": 2, "detected": True, "lead_time_h": 10.0, "false_events": 0, "clean_weeks": 0.5, "clean_alarm_h": 0.0},
+            {"failure_id": 3, "detected": False, "lead_time_h": None, "false_events": 1, "clean_weeks": 0.5, "clean_alarm_h": 0.0},
+            {"failure_id": None, "detected": None, "lead_time_h": None, "false_events": 4, "clean_weeks": 2.0, "clean_alarm_h": 62.2}]
     s = E.summarise(rows)
     assert s["failures_detected"] == 2 and s["failures_total"] == 3
     assert s["detected_before_start"] == 1  # a lead of exactly 0 h is not "before"
     assert s["median_lead_time_h"] == 5.0
     assert s["false_events"] == 7 and s["clean_weeks"] == 4.0 and s["false_alarms_per_week"] == 1.75
     assert s["chance_events_per_warning_window"] == 0.75
+    assert s["alarm_share_of_clean_time"] == 0.1  # 67.2 h of 4 weeks
+    # one of three before the start: 1 - P(no alarm in any window) = 1 - exp(-3 * 0.75)
+    assert s["chance_of_as_many_before_start"] == round(1 - np.exp(-3 * 0.75), 2) == 0.89
+    # 3 events in the 2 clean weeks before the failures
+    assert s["chance_of_as_many_before_start_excl_last_segment"] == round(1 - np.exp(-3 * 1.5 * 3 / 7), 2)
 
 
 # ---------------- split / leakage ----------------

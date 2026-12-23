@@ -24,7 +24,7 @@ MUTANTS = [
     ("hit_uses_event_start", E, "e[1] >= w0 and", "e[0] >= w0 and"),
     ("lead_not_clipped", E, "first = max(hit[0][0], w0)", "first = hit[0][0]"),
     ("train_leaks_partial_bin", E, "m = np.asarray(index + BIN <= cutoff)", "m = np.asarray(index <= cutoff)"),
-    ("train_keeps_failures", E, 'if f["start"] - WARN < cutoff:', 'if f["start"] - WARN < cutoff - pd.Timedelta("999D"):'),
+    ("train_keeps_failures", E, 'if f["start"] - warn < cutoff:', 'if f["start"] - warn < cutoff - pd.Timedelta("999D"):'),
     ("false_by_event_start", E, "false = [e for e in events if e[1] < w0]", "false = [e for e in events if e[0] < w0]"),
     ("clean_time_to_failure", E, "clean = exposure_bins[exposure_bins + BIN <= w0]", "clean = exposure_bins[exposure_bins <= fs]"),
     ("alarm_ge", E, "alarm = s > det.threshold", "alarm = s >= det.threshold"),
@@ -89,7 +89,7 @@ def main() -> None:
     rep[f"{phase}_run"] = {"killed": sum(r["killed"] for r in rows),
                            "survived": [r["mutant"] for r in rows if not r["killed"]],
                            "detail": rows}
-    REPORT.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+    REPORT.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

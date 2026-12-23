@@ -29,11 +29,16 @@ def compute() -> dict:
     }
 
 
+def compute_sensitivity() -> dict:
+    """Separate from compute(): about twenty extra runs of the evaluation."""
+    return {"sensitivity.json": evaluate.sensitivity(evaluate.load_features(FEATURES))}
+
+
 def dump(obj) -> str:
     return json.dumps(obj, indent=2, default=str) + "\n"
 
 
 if __name__ == "__main__":
-    for name, obj in compute().items():
-        (ROOT / "results" / name).write_text(dump(obj), encoding="utf-8")
+    for name, obj in {**compute(), **compute_sensitivity()}.items():
+        (ROOT / "results" / name).write_text(dump(obj), encoding="utf-8", newline="\n")
         print("wrote", name)
